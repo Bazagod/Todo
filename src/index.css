@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-pop {
+  animation: check-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.todo-item-enter {
+  animation: fade-in-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.todo-item-exit {
+  opacity: 0;
+  transform: translateX(12px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.dragging {
+  opacity: 0.92;
+  box-shadow:
+    0 12px 40px -8px rgb(43 127 255 / 0.3),
+    0 4px 12px rgb(12 18 34 / 0.08);
+  border-color: rgb(147 197 253 / 0.8) !important;
+  scale: 1.01;
+  z-index: 10;
+}
+
+.drag-over {
+  box-shadow:
+    inset 0 3px 0 0 rgb(43 127 255),
+    0 0 0 1px rgb(43 127 255 / 0.2);
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(43 127 255);
+  outline-offset: 2px;
+}
